@@ -1,0 +1,28 @@
+.meat {
+    background-color: #c08d3d;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.grill {
+    background-image: url('grill_texture.png');
+    width: 300px;
+    height: 200px;
+    position: relative;
+}
+
+.fire {
+    background-color: #ff4500;
+    height: 40px;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    animation: flicker 1s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
