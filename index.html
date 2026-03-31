@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meat Grilling Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        #game { margin: 20px auto; padding: 20px; width: 300px; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        button { padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        .start { background-color: #28a745; color: white; }
+        .stop { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <div id="game">
+        <h1>Meat Grilling Timing Game</h1>
+        <p id="status">Press Start to begin!</p>
+        <button id="startBtn" class="start">Start</button>
+        <button id="stopBtn" class="stop" disabled>Stop</button>
+        <p id="time">Time: 0 seconds</p>
+    </div>
+
+    <script>
+        let timer;
+        let seconds = 0;
+
+        document.getElementById('startBtn').addEventListener('click', function() {
+            document.getElementById('status').innerText = 'Grill is on!';
+            this.disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+            seconds = 0;
+            timer = setInterval(() => {
+                seconds++;  
+                document.getElementById('time').innerText = 'Time: ' + seconds + ' seconds';
+            }, 1000);
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', function() {
+            clearInterval(timer);
+            document.getElementById('status').innerText = 'Grill is off! Time was: ' + seconds + ' seconds.';
+            document.getElementById('startBtn').disabled = false;
+            this.disabled = true;
+        });
+    </script>
+</body>
+</html>
